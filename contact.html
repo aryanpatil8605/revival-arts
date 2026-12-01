@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact Us – Revival Arts Interior Designers | Kharghar</title>
+<meta name="description" content="Contact Revival Arts Interior Designers in Kharghar, Navi Mumbai. Book a free consultation with Tushar Guha & Priyanka Guha."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<link rel="stylesheet" href="inner.css"/>
+<link rel="stylesheet" href="contact.css"/>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><span>Revival</span><em>Arts</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-btn">Free Consultation</a>
+  <button class="hamburger" id="ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-x" id="mobX">✕</button>
+  <ul>
+    <li><a href="index.html" onclick="closeMob()">Home</a></li>
+    <li><a href="about.html" onclick="closeMob()">About</a></li>
+    <li><a href="services.html" onclick="closeMob()">Services</a></li>
+    <li><a href="projects.html" onclick="closeMob()">Projects</a></li>
+    <li><a href="contact.html" onclick="closeMob()">Contact</a></li>
+  </ul>
+  <div class="mob-cta"><a href="tel:+919322846602">+91 93228 46602</a><a href="https://wa.me/919322846602" target="_blank" class="mob-wa">WhatsApp Us</a></div>
+</div>
+
+<div class="page-hero" style="background-image:url('https://revivalartsinteriordesigners.com/images/project5.webp')">
+  <div class="ph-overlay"></div>
+  <div class="ph-content">
+    <span class="label">GET IN TOUCH</span>
+    <h1>Contact <em>Us</em></h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> Contact</div>
+  </div>
+</div>
+
+<!-- CONTACT SECTION -->
+<section class="contact-sec">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- INFO -->
+      <div class="ci-panel">
+        <span class="label">REACH US</span>
+        <h2>Let's Create <em>Something</em> Beautiful Together.</h2>
+        <p>Book a free consultation with our senior interior architects. We'll visit your site, understand your vision and show you exactly what your space can become — with a detailed 3D visualization before any work begins.</p>
+
+        <div class="ci-cards">
+          <div class="ci-card">
+            <div class="ci-icon">📍</div>
+            <div>
+              <strong>Visit Us</strong>
+              <p>B1602, Yashaskaram CHS, Sector 27, Plot 39,<br>Kharghar, Navi Mumbai 410210</p>
+            </div>
+          </div>
+          <div class="ci-card">
+            <div class="ci-icon">📞</div>
+            <div>
+              <strong>Call Us</strong>
+              <a href="tel:+919322846602">Tushar Guha: +91 93228 46602</a>
+              <a href="tel:+919820839238">Priyanka Guha: +91 98208 39238</a>
+            </div>
+          </div>
+          <div class="ci-card">
+            <div class="ci-icon">⏰</div>
+            <div>
+              <strong>Working Hours</strong>
+              <p>Monday – Saturday: 10:00 AM – 7:00 PM<br>Sunday: By Appointment</p>
+            </div>
+          </div>
+          <div class="ci-card">
+            <div class="ci-icon">🌐</div>
+            <div>
+              <strong>Official Website</strong>
+              <a href="https://revivalartsinteriordesigners.com" target="_blank">revivalartsinteriordesigners.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-contact">
+          <a href="https://wa.me/919322846602?text=Hi,%20I'd%20like%20a%20free%20interior%20design%20consultation" target="_blank" class="qc-wa">💬 WhatsApp Now</a>
+          <a href="tel:+919322846602" class="qc-call">📞 Call Now</a>
+        </div>
+
+        <div class="social-strip">
+          <span>Follow Us:</span>
+          <a href="https://www.instagram.com/revivalartsid" target="_blank">Instagram</a>
+          <a href="https://www.facebook.com" target="_blank">Facebook</a>
+          <a href="https://www.magicbricks.com/home-interior/revival-arts-interior-designers-interior-designers-in-sector-27-kharghar-navi-mumbai-idbpdp-1111" target="_blank">Magicbricks</a>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="cf-panel">
+        <div class="cf-wrap">
+          <form id="contactForm" onsubmit="handleForm(event)">
+            <h3>Book Your Free Consultation</h3>
+            <p class="form-sub">Fill the form and we'll call you back within 2 hours.</p>
+            <div class="fg-row">
+              <div class="fg"><label>Full Name *</label><input type="text" id="cName" placeholder="Your name" required/></div>
+              <div class="fg"><label>Phone Number *</label><input type="tel" id="cPhone" placeholder="+91 00000 00000" required/></div>
+            </div>
+            <div class="fg"><label>Email Address</label><input type="email" id="cEmail" placeholder="your@email.com"/></div>
+            <div class="fg">
+              <label>Service Required *</label>
+              <select id="cService" required>
+                <option value="" disabled selected>Select a service</option>
+                <option>Residential Interior (Apartment)</option>
+                <option>Residential Interior (Bungalow/Villa)</option>
+                <option>Modular Kitchen</option>
+                <option>Office Interior</option>
+                <option>Boutique / Retail</option>
+                <option>Clinic / Healthcare</option>
+                <option>Turnkey Project</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Approximate Budget</label>
+              <select id="cBudget">
+                <option value="" disabled selected>Select budget range</option>
+                <option>₹3–5 Lakh</option>
+                <option>₹5–10 Lakh</option>
+                <option>₹10–20 Lakh</option>
+                <option>₹20 Lakh+</option>
+                <option>Not decided yet</option>
+              </select>
+            </div>
+            <div class="fg"><label>Tell Us About Your Space</label><textarea id="cMsg" rows="4" placeholder="Location, size, requirements, timeline..."></textarea></div>
+            <button type="submit" class="btn-gold full">Send Enquiry →</button>
+            <p class="form-note">We respond within 2 hours during business hours. Your information is never shared.</p>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <div class="fs-icon">✦</div>
+            <h3>Thank You!</h3>
+            <p>Your enquiry has been received. Our team will contact you within 2 hours.</p>
+            <a href="https://wa.me/919322846602" target="_blank" class="btn-gold">Also WhatsApp Us →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+  <div class="container">
+    <div class="sec-hd center"><span class="label">FIND US</span><h2>Our <em>Location</em></h2></div>
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.498!2d73.0735!3d19.0472!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDAyJzQ5LjkiTiA3M8KwMDQnMjQuNiJF!5e0!3m2!1sen!2sin!4v1" width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      <div class="map-pin-card">
+        <strong>Revival Arts Interior Designers</strong>
+        <p>B1602, Yashaskaram CHS<br>Sector 27, Plot 39<br>Kharghar, Navi Mumbai 410210</p>
+        <a href="https://maps.google.com/?q=Revival+Arts+Interior+Designers+Kharghar" target="_blank" class="btn-gold" style="margin-top:16px;display:inline-flex">Get Directions →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="container">
+    <div class="sec-hd center"><span class="label">COMMON QUESTIONS</span><h2>Frequently Asked <em>Questions</em></h2></div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q">How long does a 2BHK interior project take?<span>+</span></button><div class="faq-ans"><p>A standard 2BHK takes 45–60 days from design approval to handover, depending on scope and material availability.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Do you provide 3D visualization before starting?<span>+</span></button><div class="faq-ans"><p>Yes — always. We create detailed 3D renderings of every room before execution begins so you can see, review and approve the design first.</p></div></div>
+      <div class="faq-item"><button class="faq-q">What is the minimum budget for complete home interiors?<span>+</span></button><div class="faq-ans"><p>Our projects start from approximately ₹3.3 Lakh for a 1–2 BHK apartment. Contact us for a free accurate estimate based on your space.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Do you work outside Kharghar / Navi Mumbai?<span>+</span></button><div class="faq-ans"><p>Yes! We've delivered projects across all Navi Mumbai nodes — Vashi, Belapur, Kamothe, Seawoods — as well as Kerala and Lonavala.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Is there a warranty on the work?<span>+</span></button><div class="faq-ans"><p>We offer a warranty on our woodwork and civil execution. Specific terms are shared in your project agreement.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Can I see the design before work starts?<span>+</span></button><div class="faq-ans"><p>Absolutely. We always provide detailed 3D visualizations before a single nail is driven. You have full approval rights over the design.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer"></footer>
+<div class="wa-fab-wrap"><a href="https://wa.me/919322846602" class="wa-fab" target="_blank"><svg viewBox="0 0 32 32" width="26" height="26"><path fill="#fff" d="M16 2C8.28 2 2 8.28 2 16c0 2.46.67 4.76 1.83 6.74L2 30l7.5-1.79A13.93 13.93 0 0016 30c7.72 0 14-6.28 14-14S23.72 2 16 2zm7.1 19.46c-.3.84-1.75 1.6-2.4 1.68-.62.07-1.4.1-2.26-.14a20.66 20.66 0 01-2.04-.75C13.1 21 10.9 18.4 10.72 18.18c-.18-.22-1.46-1.94-1.46-3.7 0-1.77.93-2.64 1.26-3s.72-.44 1.04-.44c.26 0 .44 0 .64.01.2.01.47-.08.74.56.3.68 1.02 2.44 1.1 2.62.1.18.16.4.03.64-.12.24-.18.4-.36.6-.18.22-.38.49-.54.66-.18.19-.37.4-.16.77.21.37.95 1.57 2.05 2.54 1.41 1.26 2.6 1.65 2.97 1.84.37.19.59.16.8-.1.22-.26.93-1.08 1.18-1.45.25-.37.5-.31.84-.19.34.12 2.16 1.02 2.53 1.2.37.19.62.28.71.44.1.15.1.88-.2 1.73z"/></svg></a></div>
+<script src="shared.js"></script>
+<script src="contact.js"></script>
+</body>
+</html>

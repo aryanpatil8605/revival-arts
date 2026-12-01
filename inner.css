@@ -1,0 +1,81 @@
+/* INNER PAGES CSS */
+.page-hero{position:relative;height:55vh;min-height:420px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding-bottom:60px}
+.ph-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.85) 0%,rgba(10,10,10,.4) 100%)}
+.ph-content{position:relative;z-index:2;padding:0 60px;max-width:900px}
+.ph-content h1{font-family:var(--serif);font-size:clamp(2.5rem,6vw,5rem);font-weight:300;color:var(--white);line-height:1}
+.ph-content h1 em{font-style:italic;color:var(--gold)}
+.breadcrumb{display:flex;align-items:center;gap:10px;margin-top:16px}
+.breadcrumb a,.breadcrumb span{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+.breadcrumb a{color:rgba(255,255,255,.45);transition:color .3s}.breadcrumb a:hover{color:var(--gold)}
+.breadcrumb span{color:rgba(255,255,255,.25)}
+/* ABOUT STORY */
+.about-story{padding:110px 0;background:var(--cream)}
+.as-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.as-imgs{position:relative;height:560px}
+.as-img{position:absolute;background-size:cover;background-position:center}
+.as-img.main{width:75%;height:72%;top:0;left:0;z-index:1}
+.as-img.sub{width:52%;height:50%;bottom:30px;right:0;z-index:2;border:4px solid var(--white);box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.as-badge{position:absolute;bottom:10px;left:0;z-index:3;background:var(--gold);padding:20px 24px;text-align:center}
+.as-badge span{display:block;font-family:var(--serif);font-size:2.8rem;color:var(--dark);line-height:1}
+.as-badge span sup{font-size:1.1rem}
+.as-badge:last-child{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dark);margin-top:4px;display:block}
+blockquote{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--gold);border-left:2px solid var(--gold);padding-left:16px;margin:0 0 20px}
+blockquote cite{display:block;font-size:.75rem;color:var(--muted);margin-top:6px;font-style:normal;font-family:var(--sans)}
+.as-text p{font-size:.9rem;line-height:1.9;color:#555;margin-bottom:14px}
+/* VALUES */
+.values-sec{padding:100px 0;background:var(--dark2)}
+.values-sec h2{color:var(--white)}.values-sec .label{color:var(--gold)}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.val-card{background:var(--dark3);padding:36px 28px;transition:background .3s}
+.val-card:hover{background:#222}
+.val-icon{font-size:2rem;margin-bottom:16px;display:block}
+.val-card h3{font-family:var(--serif);font-size:1.3rem;color:var(--white);margin-bottom:12px;font-weight:400}
+.val-card p{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.8}
+/* TEAM */
+.team-sec{padding:100px 0;background:var(--cream2)}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.team-card{background:var(--white);overflow:hidden;transition:box-shadow .3s}
+.team-card:hover{box-shadow:0 20px 50px rgba(0,0,0,.1)}
+.team-img{height:380px;background-size:cover;background-position:top center}
+.team-info{padding:32px}
+.team-info h3{font-family:var(--serif);font-size:1.6rem;font-weight:400;color:var(--dark);margin-bottom:4px}
+.team-info span{display:block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.team-info p{font-size:.85rem;line-height:1.8;color:#666;margin-bottom:16px}
+.team-phone{font-size:.82rem;color:var(--gold);font-weight:500}
+/* STATS BANNER */
+.stats-banner{background:var(--gold);padding:60px 0}
+.sb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center}
+.sb-item{padding:20px;border-right:1px solid rgba(10,10,10,.15)}
+.sb-item:last-child{border-right:none}
+.sb-num{font-family:var(--serif);font-size:3rem;color:var(--dark);line-height:1;display:inline}
+.sb-item sup,.sb-item span:not(.sb-lbl){font-family:var(--serif);font-size:1.3rem;color:var(--dark)}
+.sb-lbl{display:block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(10,10,10,.6);margin-top:8px}
+/* SERVICE DETAIL */
+.service-detail{padding:100px 0;background:var(--cream)}
+.service-detail.alt{background:var(--white)}
+.sd-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.sd-grid.reverse{direction:rtl}.sd-grid.reverse>*{direction:ltr}
+.sd-img{overflow:hidden}
+.sd-img-inner{height:520px;background-size:cover;background-position:center;transition:transform .6s var(--ease)}
+.sd-img:hover .sd-img-inner{transform:scale(1.04)}
+.sd-text h2{margin-bottom:16px}
+.sd-text p{font-size:.9rem;line-height:1.9;color:#555;margin-bottom:28px}
+.sd-features{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
+.sd-feat{display:flex;gap:14px}
+.sd-feat>span{color:var(--gold);flex-shrink:0;margin-top:3px}
+.sd-feat strong{display:block;font-size:.85rem;color:var(--dark);margin-bottom:4px}
+.sd-feat p{font-size:.8rem;color:var(--muted);line-height:1.7;margin:0}
+.srv-divider{height:1px;background:var(--cream2)}
+/* PROCESS */
+.process-sec{padding:100px 0;background:var(--dark2)}
+.process-sec h2{color:var(--white)}.process-sec .label{color:var(--gold)}
+.proc-row{display:flex;align-items:flex-start;gap:0;overflow-x:auto;padding-bottom:16px}
+.proc-item{flex:1;min-width:160px;text-align:center;padding:0 16px}
+.proc-n{font-family:var(--serif);font-size:3.5rem;color:rgba(201,168,76,.12);font-weight:300;line-height:1;margin-bottom:8px}
+.proc-icon{font-size:2rem;margin-bottom:14px;display:block}
+.proc-item h3{font-family:var(--serif);font-size:1.2rem;color:var(--white);margin-bottom:10px;font-weight:400}
+.proc-item p{font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.8}
+.proc-arr{color:var(--gold);font-size:1.3rem;margin-top:50px;padding:0 8px;opacity:.4;flex-shrink:0}
+/* RESPONSIVE */
+@media(max-width:1024px){.as-grid,.sd-grid{grid-template-columns:1fr;gap:60px}.sd-grid.reverse{direction:ltr}.as-imgs{height:400px}.team-grid{grid-template-columns:1fr}.values-grid{grid-template-columns:1fr 1fr}.sb-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.ph-content{padding:0 24px}.page-hero{height:45vh;min-height:320px}.about-story,.values-sec,.team-sec,.service-detail,.process-sec{padding:70px 0}.as-imgs{height:340px}.values-grid{grid-template-columns:1fr}.proc-row{flex-direction:column;align-items:center;gap:24px}.proc-arr{transform:rotate(90deg);margin:0}}

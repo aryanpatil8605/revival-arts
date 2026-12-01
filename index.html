@@ -4,664 +4,208 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Revival Arts – Premium Interior Designers | Kharghar, Navi Mumbai</title>
-<meta name="description" content="Revival Arts – 16+ years crafting extraordinary living spaces in Kharghar, Navi Mumbai. Turnkey residential, office & boutique interiors."/>
+<meta name="description" content="Revival Arts – 16+ years crafting extraordinary living & working spaces in Kharghar, Navi Mumbai. Residential, Office, Boutique & Clinic Interiors."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-<!-- GSAP -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<link rel="stylesheet" href="style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<link rel="stylesheet" href="home.css"/>
 </head>
 <body>
 
-<!-- PRELOADER -->
-<div id="preloader">
-  <div class="pre-logo">
-    <div class="pre-line"></div>
-    <div class="pre-brand">REVIVAL<span>ARTS</span></div>
-    <div class="pre-sub">INTERIOR DESIGNERS · KHARGHAR</div>
-    <div class="pre-progress"><div class="pre-bar" id="preBar"></div></div>
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <svg class="loader-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#c9a84c" stroke-width="1" stroke-dasharray="283" stroke-dashoffset="283"><animate attributeName="stroke-dashoffset" dur="1.8s" fill="forwards" values="283;0"/></circle></svg>
+    <div class="loader-logo">RA</div>
   </div>
+  <div class="loader-brand">REVIVAL ARTS</div>
+  <div class="loader-tagline">Interior Designers · Kharghar</div>
 </div>
-
-<!-- CUSTOM CURSOR -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-trail" id="cursorTrail"></div>
-<div class="cursor-text" id="cursorText">VIEW</div>
 
 <!-- NAV -->
 <nav id="nav">
-  <a href="#home" class="nav-brand">
-    <span>REVIVAL</span><em>ARTS</em>
-  </a>
-  <ul class="nav-menu">
-    <li><a href="#about">About</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#process">Process</a></li>
-    <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
+  <a href="index.html" class="nav-logo"><span>Revival</span><em>Arts</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
-  <button class="nav-toggle" id="navToggle" aria-label="Menu">
-    <span></span><span></span>
-  </button>
+  <a href="contact.html" class="nav-btn">Free Consultation</a>
+  <button class="hamburger" id="ham"><span></span><span></span><span></span></button>
 </nav>
 
-<!-- MOBILE NAV -->
-<div class="mob-nav" id="mobNav">
-  <button class="mob-close" id="mobClose">✕</button>
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-x" id="mobX">✕</button>
   <ul>
-    <li><a href="#about" class="mob-link">About</a></li>
-    <li><a href="#services" class="mob-link">Services</a></li>
-    <li><a href="#projects" class="mob-link">Projects</a></li>
-    <li><a href="#process" class="mob-link">Process</a></li>
-    <li><a href="#contact" class="mob-link">Contact</a></li>
+    <li><a href="index.html" onclick="closeMob()">Home</a></li>
+    <li><a href="about.html" onclick="closeMob()">About</a></li>
+    <li><a href="services.html" onclick="closeMob()">Services</a></li>
+    <li><a href="projects.html" onclick="closeMob()">Projects</a></li>
+    <li><a href="contact.html" onclick="closeMob()">Contact</a></li>
   </ul>
-  <div class="mob-contact">
+  <div class="mob-cta">
     <a href="tel:+919322846602">+91 93228 46602</a>
-    <a href="https://wa.me/919322846602" target="_blank">WhatsApp Us</a>
+    <a href="https://wa.me/919322846602" target="_blank" class="mob-wa">WhatsApp Us</a>
   </div>
 </div>
 
 <!-- HERO -->
-<section id="home" class="hero">
-  <!-- Background slides -->
-  <div class="hero-slides">
-    <div class="hslide active" style="background-image:url('https://revivalartsinteriordesigners.com/images/project5.webp')"></div>
-    <div class="hslide" style="background-image:url('https://lh3.googleusercontent.com/qvTZI-dITAAVa0ah2KottVsc0KMMx-KaKDdPLHf8nDS0RtH2Bh-7XdWDRu-_xFwbVe57SMGNT4K0LzpPD2ZVgmTFyp5lq_XqvBWhiS40lA=w1600-rw')"></div>
-    <div class="hslide" style="background-image:url('https://revivalartsinteriordesigners.com/images/about/6.webp')"></div>
-    <div class="hslide" style="background-image:url('https://revivalartsinteriordesigners.com/images/project9.jpg')"></div>
+<section class="hero">
+  <div class="hero-reel">
+    <div class="reel-slide active" style="background-image:url('https://revivalartsinteriordesigners.com/images/project5.webp')"></div>
+    <div class="reel-slide" style="background-image:url('https://lh3.googleusercontent.com/qvTZI-dITAAVa0ah2KottVsc0KMMx-KaKDdPLHf8nDS0RtH2Bh-7XdWDRu-_xFwbVe57SMGNT4K0LzpPD2ZVgmTFyp5lq_XqvBWhiS40lA=w1600-rw')"></div>
+    <div class="reel-slide" style="background-image:url('https://revivalartsinteriordesigners.com/images/project7.jpg')"></div>
+    <div class="reel-slide" style="background-image:url('https://revivalartsinteriordesigners.com/images/about/6.webp')"></div>
   </div>
-  <div class="hero-overlay"></div>
-
-  <!-- Animated grid lines -->
-  <div class="hero-grid">
-    <div class="hg-line"></div><div class="hg-line"></div>
-    <div class="hg-line"></div><div class="hg-line"></div>
-    <div class="hg-line"></div>
-  </div>
-
-  <div class="hero-content">
-    <div class="hero-tag" id="heroTag">KHARGHAR · NAVI MUMBAI · EST. 2008</div>
-    <h1 class="hero-h1">
-      <div class="h1-line"><span id="hl1">Spaces That</span></div>
-      <div class="h1-line"><span id="hl2"><em>Tell Your</em></span></div>
-      <div class="h1-line"><span id="hl3">Story.</span></div>
-    </h1>
-    <p class="hero-desc" id="heroDesc">16+ Years · 500+ Projects · 100% Turnkey Delivery</p>
-    <div class="hero-actions" id="heroActions">
-      <a href="#projects" class="btn-gold">Explore Our Work</a>
-      <a href="#contact" class="btn-outline">Book Free Consultation</a>
+  <div class="hero-veil"></div>
+  <div class="hero-body">
+    <p class="hero-eyebrow">Est. 2008 · Kharghar · Navi Mumbai</p>
+    <h1>Give A <em>Professional</em><br>Touch &amp; Identity<br>To Your Space.</h1>
+    <p class="hero-sub">16+ Years · 500+ Projects · 100% Turnkey</p>
+    <div class="hero-btns">
+      <a href="projects.html" class="btn-gold">View Projects</a>
+      <a href="contact.html" class="btn-line">Book Consultation</a>
     </div>
   </div>
-
-  <!-- Slide counter -->
-  <div class="slide-counter">
-    <span id="slideNum">01</span>
-    <div class="sc-track"><div class="sc-fill" id="scFill"></div></div>
-    <span>04</span>
+  <div class="hero-side-info">
+    <div class="hsi-item"><span class="hsi-num" id="slideIdx">01</span><span class="hsi-sep">/</span><span>04</span></div>
+    <div class="hsi-bar"><div class="hsi-fill" id="hsiFill"></div></div>
   </div>
-
-  <!-- Slide names -->
-  <div class="slide-names">
-    <span class="sn active">Living Room</span>
-    <span class="sn">Luxury Villa</span>
-    <span class="sn">Office Space</span>
-    <span class="sn">Nature Retreat</span>
-  </div>
-
-  <a href="#about" class="scroll-down">
-    <span>Scroll</span>
-    <div class="sd-line"></div>
-  </a>
+  <div class="hero-scroll">scroll <span></span></div>
 </section>
 
 <!-- TICKER -->
-<div class="ticker">
-  <div class="ticker-track">
-    <div class="ticker-inner">
-      <span>RESIDENTIAL INTERIORS</span><span class="sep">✦</span>
-      <span>MODULAR KITCHENS</span><span class="sep">✦</span>
-      <span>OFFICE DESIGN</span><span class="sep">✦</span>
-      <span>BOUTIQUE INTERIORS</span><span class="sep">✦</span>
-      <span>CLINIC DESIGN</span><span class="sep">✦</span>
-      <span>TURNKEY CONTRACTING</span><span class="sep">✦</span>
-      <span>3D VISUALIZATION</span><span class="sep">✦</span>
-      <span>BUNGALOW DESIGN</span><span class="sep">✦</span>
-      <span>RESIDENTIAL INTERIORS</span><span class="sep">✦</span>
-      <span>MODULAR KITCHENS</span><span class="sep">✦</span>
-      <span>OFFICE DESIGN</span><span class="sep">✦</span>
-      <span>BOUTIQUE INTERIORS</span><span class="sep">✦</span>
-      <span>CLINIC DESIGN</span><span class="sep">✦</span>
-      <span>TURNKEY CONTRACTING</span><span class="sep">✦</span>
-      <span>3D VISUALIZATION</span><span class="sep">✦</span>
-      <span>BUNGALOW DESIGN</span><span class="sep">✦</span>
+<div class="ticker"><div class="ticker-inner">
+  <span>Residential Interiors</span><b>◆</b><span>Modular Kitchens</span><b>◆</b><span>Office Design</span><b>◆</b><span>Boutique Interiors</span><b>◆</b><span>Clinic Design</span><b>◆</b><span>Turnkey Contracting</span><b>◆</b><span>3D Visualization</span><b>◆</b><span>Bungalow Design</span><b>◆</b>
+  <span>Residential Interiors</span><b>◆</b><span>Modular Kitchens</span><b>◆</b><span>Office Design</span><b>◆</b><span>Boutique Interiors</span><b>◆</b><span>Clinic Design</span><b>◆</b><span>Turnkey Contracting</span><b>◆</b><span>3D Visualization</span><b>◆</b><span>Bungalow Design</span><b>◆</b>
+</div></div>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-text">
+        <span class="label">WELCOME TO REVIVAL ARTS</span>
+        <h2>We Transform <em>Spaces</em><br>Into Experiences.</h2>
+        <p>Revival Arts is a firm dedicated to Interior Designing and Turnkey contracting based in Kharghar, Navi Mumbai. We are a team of professionals with over 16+ years. Our principles of design are based on client's requirements and lifestyle along with the practical and aesthetical approach.</p>
+        <p>We have clients from every walk of life.</p>
+        <a href="about.html" class="btn-gold">Discover Our Story →</a>
+      </div>
+      <div class="intro-stats">
+        <div class="istat"><div class="istat-n" data-count="500">0</div><sup>+</sup><div class="istat-l">Projects</div></div>
+        <div class="istat"><div class="istat-n" data-count="16">0</div><sup>+</sup><div class="istat-l">Years Exp.</div></div>
+        <div class="istat"><div class="istat-n" data-count="4">0</div><span class="dec">.9</span><sup>★</sup><div class="istat-l">Rating</div></div>
+        <div class="istat"><div class="istat-n" data-count="100">0</div><sup>%</sup><div class="istat-l">Turnkey</div></div>
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="srv-preview">
+  <div class="container">
+    <div class="sec-hd center">
+      <span class="label">WHAT WE DO</span>
+      <h2>Our <em>Core Services</em></h2>
+    </div>
+    <div class="srv-cards">
+      <a href="services.html#residential" class="srv-card">
+        <div class="srv-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/project5.webp')"></div>
+        <div class="srv-info">
+          <span>01</span><h3>Residential Interiors</h3>
+          <p>Apartments, Bungalows &amp; Farmhouse Interiors.</p>
+        </div>
+      </a>
+      <a href="services.html#office" class="srv-card">
+        <div class="srv-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/j7a9698%20(2).png')"></div>
+        <div class="srv-info">
+          <span>02</span><h3>Office Interiors</h3>
+          <p>Top modern office interior designs.</p>
+        </div>
+      </a>
+      <a href="services.html#boutique" class="srv-card">
+        <div class="srv-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/about/6.webp')"></div>
+        <div class="srv-info">
+          <span>03</span><h3>Boutique Interiors</h3>
+          <p>All type of shops &amp; boutique interiors.</p>
+        </div>
+      </a>
+      <a href="services.html#clinic" class="srv-card">
+        <div class="srv-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/project7.jpg')"></div>
+        <div class="srv-info">
+          <span>04</span><h3>Clinic Interiors</h3>
+          <p>Healthcare center &amp; hospitality interiors.</p>
+        </div>
+      </a>
+    </div>
+    <div class="center-link"><a href="services.html" class="btn-gold">Explore All Services →</a></div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section class="feat-proj">
+  <div class="container">
+    <div class="sec-hd split">
+      <div><span class="label">OUR WORK</span><h2>Featured <em>Projects</em></h2></div>
+      <a href="projects.html" class="btn-line-dark">View All →</a>
+    </div>
+  </div>
+  <div class="proj-marquee-wrap">
+    <div class="proj-marquee" id="projMarquee">
+      <div class="pm-item"><div class="pm-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/project5.webp')"></div><div class="pm-txt"><span>3 BHK · Kharghar</span><h4>Bhagwati Greens</h4></div></div>
+      <div class="pm-item"><div class="pm-img" style="background-image:url('https://lh3.googleusercontent.com/qvTZI-dITAAVa0ah2KottVsc0KMMx-KaKDdPLHf8nDS0RtH2Bh-7XdWDRu-_xFwbVe57SMGNT4K0LzpPD2ZVgmTFyp5lq_XqvBWhiS40lA=w1600-rw')"></div><div class="pm-txt"><span>Luxury · Villa</span><h4>Premium Luxury Villa</h4></div></div>
+      <div class="pm-item"><div class="pm-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/project7.jpg')"></div><div class="pm-txt"><span>4 BHK · Kharghar</span><h4>Sai Mannat</h4></div></div>
+      <div class="pm-item"><div class="pm-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/about/6.webp')"></div><div class="pm-txt"><span>Office · Belapur</span><h4>Logistics Office</h4></div></div>
+      <div class="pm-item"><div class="pm-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/project9.jpg')"></div><div class="pm-txt"><span>Residential · Nature</span><h4>Nature Retreat</h4></div></div>
+      <div class="pm-item"><div class="pm-img" style="background-image:url('https://media.designcafe.com/wp-content/uploads/2023/11/21183358/modular-kitchen-designers-in-kharghar-designed-parallel-kitchen.jpg')"></div><div class="pm-txt"><span>Kitchen · Modular</span><h4>Regency Crest</h4></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE STRIP -->
+<div class="quote-strip">
+  <div class="qs-bg" style="background-image:url('https://lh3.googleusercontent.com/qvTZI-dITAAVa0ah2KottVsc0KMMx-KaKDdPLHf8nDS0RtH2Bh-7XdWDRu-_xFwbVe57SMGNT4K0LzpPD2ZVgmTFyp5lq_XqvBWhiS40lA=w1600-rw')"></div>
+  <div class="qs-overlay"></div>
+  <div class="qs-content">
+    <div class="qs-mark">"</div>
+    <h2>Simplicity is the ultimate form of sophistication.</h2>
+    <p>— Leonardo da Vinci</p>
+    <a href="contact.html" class="btn-gold">Start Your Project →</a>
   </div>
 </div>
-
-<!-- ABOUT -->
-<section id="about" class="about">
-  <div class="wrap">
-    <div class="about-left">
-      <div class="img-collage">
-        <div class="col-img col-main reveal-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/project5.webp')"></div>
-        <div class="col-img col-sm1 reveal-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/project7.jpg')"></div>
-        <div class="col-img col-sm2 reveal-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/project9.jpg')"></div>
-        <div class="col-badge">
-          <div class="cb-num">16<sup>+</sup></div>
-          <div class="cb-txt">Years of Excellence</div>
-        </div>
-      </div>
-    </div>
-    <div class="about-right">
-      <div class="label">WHO WE ARE</div>
-      <h2 class="sec-title reveal-text">We Transform <br><em>Spaces Into</em><br>Experiences.</h2>
-      <blockquote>"Simplicity is the ultimate form of sophistication."<cite>— Leonardo da Vinci</cite></blockquote>
-      <p class="about-p">Revival Arts is a premier interior design and turnkey contracting firm rooted in Kharghar, Navi Mumbai. Founded on the belief that every space has an untold story, we craft environments that mirror how our clients truly live, work and feel.</p>
-      <p class="about-p">Our founders <strong>Tushar Guha</strong> and <strong>Priyanka Guha</strong> bring over 16 years of hands-on experience, personally overseeing every project from concept sketches to the final nail — delivering one accountable, seamless experience.</p>
-      <div class="stats-row">
-        <div class="stat-box"><span class="sn-num" data-target="500">0</span><sup>+</sup><span class="sn-lbl">Projects</span></div>
-        <div class="stat-box"><span class="sn-num" data-target="16">0</span><sup>+</sup><span class="sn-lbl">Years</span></div>
-        <div class="stat-box"><span class="sn-num" data-target="4">0</span><span class="sn-dec">.9</span><sup>★</sup><span class="sn-lbl">Rating</span></div>
-        <div class="stat-box"><span class="sn-num" data-target="100">0</span><sup>%</sup><span class="sn-lbl">Turnkey</span></div>
-      </div>
-      <a href="#contact" class="btn-gold">Start Your Project →</a>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services" class="services">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="label">WHAT WE DO</div>
-      <h2 class="sec-title reveal-text">Our <em>Services</em></h2>
-    </div>
-    <div class="srv-grid">
-      <div class="srv-card" data-index="01">
-        <div class="srv-visual" style="background-image:url('https://revivalartsinteriordesigners.com/images/project5.webp')"></div>
-        <div class="srv-body">
-          <div class="srv-num">01</div>
-          <div class="srv-icon">🏠</div>
-          <h3>Residential Interiors</h3>
-          <p>From 1BHK apartments to 6000 sq.ft bungalows — we craft homes that reflect your personality and elevate your everyday living.</p>
-          <ul>
-            <li>2BHK & 3BHK Flat Interiors</li>
-            <li>Bungalow & Duplex Design</li>
-            <li>Modular Wardrobes & Storage</li>
-            <li>False Ceiling & Lighting Design</li>
-          </ul>
-          <a href="#contact" class="srv-link">Get a Quote <span>→</span></a>
-        </div>
-      </div>
-      <div class="srv-card featured" data-index="02">
-        <div class="srv-visual" style="background-image:url('https://media.designcafe.com/wp-content/uploads/2023/11/21183358/modular-kitchen-designers-in-kharghar-designed-parallel-kitchen.jpg')"></div>
-        <div class="srv-body">
-          <div class="srv-num">02</div>
-          <div class="srv-icon">🍳</div>
-          <h3>Modular Kitchens</h3>
-          <p>Precision-engineered kitchens balancing workflow, storage and style. L-shaped, U-shaped, parallel or island — custom designed for your space.</p>
-          <ul>
-            <li>All Layout Types</li>
-            <li>Premium Hardware & Soft-Close</li>
-            <li>Quartz & Granite Countertops</li>
-            <li>Built-in Appliance Integration</li>
-          </ul>
-          <a href="#contact" class="srv-link">Get a Quote <span>→</span></a>
-        </div>
-      </div>
-      <div class="srv-card" data-index="03">
-        <div class="srv-visual" style="background-image:url('https://revivalartsinteriordesigners.com/images/about/6.webp')"></div>
-        <div class="srv-body">
-          <div class="srv-num">03</div>
-          <div class="srv-icon">🏢</div>
-          <h3>Office Interiors</h3>
-          <p>Productive, branded and inspiring commercial spaces. From home offices to 1000+ sq.ft logistics suites across Navi Mumbai.</p>
-          <ul>
-            <li>Open Plan Workstations</li>
-            <li>Cabin & Conference Design</li>
-            <li>Reception & Lobby</li>
-            <li>AV & Lighting Systems</li>
-          </ul>
-          <a href="#contact" class="srv-link">Get a Quote <span>→</span></a>
-        </div>
-      </div>
-      <div class="srv-card" data-index="04">
-        <div class="srv-visual"></div>
-        <div class="srv-body">
-          <div class="srv-num">04</div>
-          <div class="srv-icon">🛍️</div>
-          <h3>Boutique & Retail</h3>
-          <p>High-impact retail environments that attract footfall and elevate brand perception. Shops, boutiques, showrooms and studios.</p>
-          <ul>
-            <li>Display & Visual Merchandising</li>
-            <li>Custom Shelving & Fixtures</li>
-            <li>Designer Lighting</li>
-            <li>Brand Color Integration</li>
-          </ul>
-          <a href="#contact" class="srv-link">Get a Quote <span>→</span></a>
-        </div>
-      </div>
-      <div class="srv-card" data-index="05">
-        <div class="srv-visual"></div>
-        <div class="srv-body">
-          <div class="srv-num">05</div>
-          <div class="srv-icon">🏥</div>
-          <h3>Clinic & Healthcare</h3>
-          <p>Calming, hygienic, professional healthcare environments that blend clinical requirements with warmth and patient comfort.</p>
-          <ul>
-            <li>Reception & Waiting Area</li>
-            <li>Consultation Room Design</li>
-            <li>Hygienic Material Selection</li>
-            <li>Wayfinding & Signage</li>
-          </ul>
-          <a href="#contact" class="srv-link">Get a Quote <span>→</span></a>
-        </div>
-      </div>
-      <div class="srv-card" data-index="06">
-        <div class="srv-visual"></div>
-        <div class="srv-body">
-          <div class="srv-num">06</div>
-          <div class="srv-icon">🔑</div>
-          <h3>Turnkey Contracting</h3>
-          <p>Complete end-to-end delivery. We manage civil, woodwork, electrical, plumbing, painting — and hand you the keys.</p>
-          <ul>
-            <li>Civil & Structural Work</li>
-            <li>Custom Woodwork & Carpentry</li>
-            <li>Electrical & Plumbing</li>
-            <li>Project Management</li>
-          </ul>
-          <a href="#contact" class="srv-link">Get a Quote <span>→</span></a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="projects">
-  <div class="wrap">
-    <div class="sec-head split">
-      <div>
-        <div class="label">OUR WORK</div>
-        <h2 class="sec-title reveal-text">Featured <em>Projects</em></h2>
-      </div>
-      <a href="https://revivalartsinteriordesigners.com/project_gallary.php" target="_blank" class="btn-outline-dark">View All Projects →</a>
-    </div>
-  </div>
-
-  <div class="proj-scroll-wrap">
-    <div class="proj-scroll" id="projScroll">
-      <div class="proj-item">
-        <div class="pi-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/project5.webp')"></div>
-        <div class="pi-info">
-          <span>3 BHK · Residential</span>
-          <h3>Bhagwati Greens, Kharghar</h3>
-        </div>
-      </div>
-      <div class="proj-item">
-        <div class="pi-img" style="background-image:url('https://lh3.googleusercontent.com/qvTZI-dITAAVa0ah2KottVsc0KMMx-KaKDdPLHf8nDS0RtH2Bh-7XdWDRu-_xFwbVe57SMGNT4K0LzpPD2ZVgmTFyp5lq_XqvBWhiS40lA=w1600-rw')"></div>
-        <div class="pi-info">
-          <span>Luxury · Villa</span>
-          <h3>Premium Luxury Villa</h3>
-        </div>
-      </div>
-      <div class="proj-item">
-        <div class="pi-img" style="background-image:url('https://media.designcafe.com/wp-content/uploads/2023/11/21183358/modular-kitchen-designers-in-kharghar-designed-parallel-kitchen.jpg')"></div>
-        <div class="pi-info">
-          <span>Kitchen · Modular</span>
-          <h3>Regency Crest, Kharghar</h3>
-        </div>
-      </div>
-      <div class="proj-item">
-        <div class="pi-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/about/6.webp')"></div>
-        <div class="pi-info">
-          <span>Office · Commercial</span>
-          <h3>Logistics Office, Belapur</h3>
-        </div>
-      </div>
-      <div class="proj-item">
-        <div class="pi-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/project9.jpg')"></div>
-        <div class="pi-info">
-          <span>Residential · Nature</span>
-          <h3>Nature-Inspired Retreat</h3>
-        </div>
-      </div>
-      <div class="proj-item">
-        <div class="pi-img" style="background-image:url('https://revivalartsinteriordesigners.com/images/project7.jpg')"></div>
-        <div class="pi-info">
-          <span>4 BHK · Residential</span>
-          <h3>Sai Mannat, Kharghar</h3>
-        </div>
-      </div>
-      <div class="proj-item">
-        <div class="pi-img" style="background-image:url('https://media.designcafe.com/wp-content/uploads/2025/05/23102448/l-shape-kitchen-design-navi-mumbai-kharghar-apartments.jpg')"></div>
-        <div class="pi-info">
-          <span>Kitchen · L-Shape</span>
-          <h3>L-Kitchen, Kharghar</h3>
-        </div>
-      </div>
-      <div class="proj-item">
-        <div class="pi-img" style="background-image:url('https://img.staticmb.com/mbimages/interiorDesignerCMS/decorPartner/1111/projectImage/Living-Room-Design-Ideas-by-revival-arts-interior-designers-Interior-designer-navi-%20mumbai.jpg.webp')"></div>
-        <div class="pi-info">
-          <span>Bungalow · Kerala</span>
-          <h3>3500 Sq.Ft Bungalow, Kerala</h3>
-        </div>
-      </div>
-    </div>
-    <div class="proj-drag-hint">← Drag to explore →</div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section id="process" class="process">
-  <div class="wrap">
-    <div class="sec-head center">
-      <div class="label">HOW WE WORK</div>
-      <h2 class="sec-title reveal-text">Our <em>5-Step</em> Process</h2>
-      <p class="sec-desc">From your first call to handing you the keys — one team, one vision.</p>
-    </div>
-    <div class="proc-steps">
-      <div class="proc-step">
-        <div class="ps-num">01</div>
-        <div class="ps-icon">📞</div>
-        <h3>Free Consultation</h3>
-        <p>We start with a free call or site visit — understanding your vision, needs and budget with zero obligation.</p>
-        <div class="ps-line"></div>
-      </div>
-      <div class="proc-step">
-        <div class="ps-num">02</div>
-        <div class="ps-icon">📐</div>
-        <h3>3D Design</h3>
-        <p>Our designers create photorealistic 3D visualizations so you see your space before work begins.</p>
-        <div class="ps-line"></div>
-      </div>
-      <div class="proc-step">
-        <div class="ps-num">03</div>
-        <div class="ps-icon">✅</div>
-        <h3>Approval & Quote</h3>
-        <p>We refine the design with your feedback and provide a transparent, itemized quotation — no hidden costs.</p>
-        <div class="ps-line"></div>
-      </div>
-      <div class="proc-step">
-        <div class="ps-num">04</div>
-        <div class="ps-icon">🔨</div>
-        <h3>Execution</h3>
-        <p>Our skilled in-house team executes carpentry, civil, electrical and painting under strict supervision.</p>
-        <div class="ps-line"></div>
-      </div>
-      <div class="proc-step">
-        <div class="ps-num">05</div>
-        <div class="ps-icon">🔑</div>
-        <h3>Handover</h3>
-        <p>Final quality walk-through. We hand you the keys to your beautiful new space — ready to move in.</p>
-        <div class="ps-line" style="display:none"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PARALLAX QUOTE -->
-<div class="parallax-quote" id="pQuote">
-  <div class="pq-overlay"></div>
-  <div class="pq-bg" style="background-image:url('https://lh3.googleusercontent.com/qvTZI-dITAAVa0ah2KottVsc0KMMx-KaKDdPLHf8nDS0RtH2Bh-7XdWDRu-_xFwbVe57SMGNT4K0LzpPD2ZVgmTFyp5lq_XqvBWhiS40lA=w1600-rw')"></div>
-  <div class="pq-content">
-    <div class="pq-mark">"</div>
-    <h2>Every great design begins with an even better story.</h2>
-    <p>— Lorinda Mamo</p>
-    <a href="#contact" class="btn-gold">Tell Us Your Story →</a>
-  </div>
-</div>
-
-<!-- PRICING -->
-<section class="pricing">
-  <div class="wrap">
-    <div class="sec-head center">
-      <div class="label">INVESTMENT</div>
-      <h2 class="sec-title reveal-text">Transparent <em>Pricing</em></h2>
-      <p class="sec-desc">Itemized quotes with no hidden charges. What you see is what you pay.</p>
-    </div>
-    <div class="price-grid">
-      <div class="price-card">
-        <div class="pc-label">Essential</div>
-        <div class="pc-price">₹3.3 Lac<sup>+</sup></div>
-        <div class="pc-for">1–2 BHK Apartment</div>
-        <ul>
-          <li>Space Planning & 3D Design</li>
-          <li>Modular Kitchen</li>
-          <li>Wardrobes & Storage</li>
-          <li>False Ceiling & Lighting</li>
-          <li>Painting & Flooring</li>
-        </ul>
-        <a href="#contact" class="btn-gold">Get Quote</a>
-      </div>
-      <div class="price-card hot">
-        <div class="pc-hot">Most Popular</div>
-        <div class="pc-label">Premium</div>
-        <div class="pc-price">₹5.5 Lac<sup>+</sup></div>
-        <div class="pc-for">2–3 BHK Apartment</div>
-        <ul>
-          <li>Everything in Essential</li>
-          <li>Premium Hardware & Fittings</li>
-          <li>Accent Walls & Wallpaper</li>
-          <li>Designer Lighting</li>
-          <li>TV Unit & Crockery Unit</li>
-        </ul>
-        <a href="#contact" class="btn-gold">Get Quote</a>
-      </div>
-      <div class="price-card">
-        <div class="pc-label">Luxury</div>
-        <div class="pc-price">Custom</div>
-        <div class="pc-for">Bungalow / Duplex / Villa</div>
-        <ul>
-          <li>Fully Custom Design</li>
-          <li>Premium Material Selection</li>
-          <li>Dedicated Project Manager</li>
-          <li>Smart Home Integration</li>
-          <li>Priority Execution</li>
-        </ul>
-        <a href="#contact" class="btn-gold">Discuss Project</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- TESTIMONIALS -->
-<section class="testimonials">
-  <div class="wrap">
-    <div class="sec-head center">
-      <div class="label">CLIENT STORIES</div>
-      <h2 class="sec-title reveal-text">What Our <em>Clients Say</em></h2>
-    </div>
-    <div class="testi-wrap">
-      <div class="testi-slider" id="testiSlider">
-        <div class="testi-card active">
-          <div class="tc-stars">★★★★★</div>
-          <p>"Revival Arts transformed our 3 BHK in Kharghar beyond our imagination. Tushar and Priyanka understood exactly what we wanted and delivered on time within budget. The 3D visualization gave us complete confidence before work started."</p>
-          <div class="tc-author"><strong>Rahul & Meera S.</strong> <span>Bhagwati Greens, Kharghar</span></div>
-        </div>
-        <div class="testi-card">
-          <div class="tc-stars">★★★★★</div>
-          <p>"We hired Revival Arts for our logistics office in Belapur and the result was stunning. Professional, timely, and the quality of woodwork is exceptional. All our clients comment on the office when they visit."</p>
-          <div class="tc-author"><strong>Vikram P.</strong> <span>Business Owner, Belapur</span></div>
-        </div>
-        <div class="testi-card">
-          <div class="tc-stars">★★★★★</div>
-          <p>"The modular kitchen they designed is a dream. Soft-close cabinets, quartz countertop, optimized storage — beautiful and practical. The team was polite and clean throughout. Highly recommended!"</p>
-          <div class="tc-author"><strong>Anjali D.</strong> <span>Regency Crest, Kharghar</span></div>
-        </div>
-        <div class="testi-card">
-          <div class="tc-stars">★★★★★</div>
-          <p>"Priyanka has an incredible eye for detail. She picked colours and textures I'd never have thought of, and the result is a bedroom I never want to leave. Worth every rupee. Truly world-class team."</p>
-          <div class="tc-author"><strong>Sneha M.</strong> <span>Sector 23, Kharghar</span></div>
-        </div>
-        <div class="testi-card">
-          <div class="tc-stars">★★★★★</div>
-          <p>"We did a complete turnkey for our 6000 sq.ft Lonavala bungalow. The scale didn't faze them at all. Every room was executed flawlessly. Revival Arts is our go-to for all future projects."</p>
-          <div class="tc-author"><strong>Ashish K.</strong> <span>Bungalow, Lonavala</span></div>
-        </div>
-      </div>
-      <div class="testi-nav">
-        <button onclick="prevTesti()" class="tn-btn">←</button>
-        <div class="testi-dots" id="testiDots"></div>
-        <button onclick="nextTesti()" class="tn-btn">→</button>
-      </div>
+<section class="testi-sec">
+  <div class="container">
+    <div class="sec-hd center"><span class="label">CLIENT STORIES</span><h2>What Our <em>Clients Say</em></h2></div>
+    <div class="testi-grid">
+      <div class="tcard"><div class="tcard-stars">★★★★★</div><p>"Revival Arts transformed our 3 BHK in Kharghar beyond our imagination. Tushar and Priyanka understood exactly what we wanted and delivered on time within budget. The 3D visualization gave us complete confidence."</p><strong>Rahul &amp; Meera S.</strong><span>Bhagwati Greens, Kharghar</span></div>
+      <div class="tcard featured"><div class="tcard-stars">★★★★★</div><p>"We hired them for our logistics office in Belapur and the result was stunning. Professional, timely, and the quality of woodwork is exceptional. All our clients comment on the office when they visit."</p><strong>Vikram P.</strong><span>Business Owner, Belapur</span></div>
+      <div class="tcard"><div class="tcard-stars">★★★★★</div><p>"The modular kitchen they designed is a dream. Soft-close cabinets, quartz countertop, optimized storage — beautiful and practical. Highly recommended!"</p><strong>Anjali D.</strong><span>Regency Crest, Kharghar</span></div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="faq">
-  <div class="wrap faq-wrap">
-    <div class="sec-head center">
-      <div class="label">QUESTIONS</div>
-      <h2 class="sec-title reveal-text">Frequently Asked <em>Questions</em></h2>
-    </div>
-    <div class="faq-list">
-      <div class="faq-item">
-        <button class="faq-q">How long does a 2BHK interior project take?<span>+</span></button>
-        <div class="faq-ans"><p>A standard 2BHK takes 45–60 days from design approval to handover, depending on scope and material availability. We provide a detailed timeline at the start.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">Do you provide 3D visualization before starting?<span>+</span></button>
-        <div class="faq-ans"><p>Yes — always. We create detailed 3D renderings of every room before execution begins. You see, review and approve the design before a single nail is driven.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">What is the minimum budget for complete home interiors?<span>+</span></button>
-        <div class="faq-ans"><p>Our projects start from approximately ₹3.3 Lakh for a 1–2 BHK apartment. The final cost depends on space size, material selections and scope. Contact us for a free accurate estimate.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">Do you work outside Kharghar / Navi Mumbai?<span>+</span></button>
-        <div class="faq-ans"><p>Yes! We've delivered projects across all Navi Mumbai nodes — Vashi, Belapur, Kamothe, Seawoods — as well as Kerala and Lonavala. Happy to discuss projects across Maharashtra.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">Is there a warranty on the work?<span>+</span></button>
-        <div class="faq-ans"><p>We offer a warranty on our woodwork and civil execution. Specific warranty terms are shared in your project agreement. We stand behind everything we deliver.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="contact">
-  <div class="wrap">
-    <div class="contact-grid">
-      <div class="contact-left">
-        <div class="label light">GET IN TOUCH</div>
-        <h2 class="sec-title light reveal-text">Let's Build <br><em>Something</em><br>Beautiful.</h2>
-        <p class="cl-desc">Book a free consultation with our senior interior architects. We'll visit your site, understand your vision and show you exactly what your space can become.</p>
-        <div class="cl-details">
-          <div class="cl-item">
-            <span class="cl-ico">📍</span>
-            <div>
-              <strong>Address</strong>
-              <p>B1602, Yashaskaram CHS, Sector 27, Plot 39,<br>Kharghar, Navi Mumbai 410210</p>
-            </div>
-          </div>
-          <div class="cl-item">
-            <span class="cl-ico">📞</span>
-            <div>
-              <strong>Phone</strong>
-              <p><a href="tel:+919322846602">Tushar Guha: +91 93228 46602</a></p>
-              <p><a href="tel:+919820839238">Priyanka Guha: +91 98208 39238</a></p>
-            </div>
-          </div>
-          <div class="cl-item">
-            <span class="cl-ico">🌐</span>
-            <div>
-              <strong>Website</strong>
-              <p><a href="https://revivalartsinteriordesigners.com" target="_blank">revivalartsinteriordesigners.com</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="social-row">
-          <a href="https://wa.me/919322846602?text=Hi,%20I'd%20like%20a%20free%20interior%20design%20consultation" target="_blank" class="soc-wa">💬 WhatsApp</a>
-          <a href="https://revivalartsinteriordesigners.com" target="_blank" class="soc-web">🌐 Website</a>
-        </div>
-      </div>
-      <div class="contact-right">
-        <form id="contactForm" onsubmit="handleSubmit(event)">
-          <h3>Book Free Consultation</h3>
-          <div class="fg-row">
-            <div class="fg"><input type="text" id="cName" placeholder="Your Name *" required/></div>
-            <div class="fg"><input type="tel" id="cPhone" placeholder="Phone *" required/></div>
-          </div>
-          <div class="fg"><input type="email" id="cEmail" placeholder="Email Address"/></div>
-          <div class="fg">
-            <select id="cService" required>
-              <option value="" disabled selected>Service Required *</option>
-              <option>Residential Interior</option>
-              <option>Modular Kitchen</option>
-              <option>Office Interior</option>
-              <option>Boutique / Retail</option>
-              <option>Clinic Interior</option>
-              <option>Turnkey Project</option>
-            </select>
-          </div>
-          <div class="fg"><textarea id="cMsg" rows="4" placeholder="Tell us about your space..."></textarea></div>
-          <button type="submit" class="btn-gold full">Send Enquiry →</button>
-          <p class="form-note">We respond within 2 hours during business hours.</p>
-        </form>
-        <div class="form-ok" id="formOk">
-          <div class="fok-icon">✦</div>
-          <h3>Thank You!</h3>
-          <p>Your enquiry has been received. Our team will contact you within 2 hours.</p>
-          <a href="https://wa.me/919322846602" target="_blank" class="btn-gold">Also WhatsApp Us →</a>
-        </div>
-      </div>
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Ready to Transform <em>Your Space?</em></h2>
+    <p>Book a free consultation with our senior interior architects today.</p>
+    <div class="cta-btns">
+      <a href="contact.html" class="btn-gold">Book Free Consultation</a>
+      <a href="tel:+919322846602" class="btn-line">Call: +91 93228 46602</a>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <div class="fb-logo">REVIVAL<span>ARTS</span></div>
-        <p>Premium Interior Design & Turnkey Contracting<br>Kharghar, Navi Mumbai — Since 2008</p>
-        <div class="foot-socials">
-          <a href="https://wa.me/919322846602" target="_blank">WA</a>
-          <a href="https://revivalartsinteriordesigners.com" target="_blank">WEB</a>
-          <a href="https://www.magicbricks.com/home-interior/revival-arts-interior-designers-interior-designers-in-sector-27-kharghar-navi-mumbai-idbpdp-1111" target="_blank">MB</a>
-        </div>
-      </div>
-      <div class="foot-col">
-        <h4>Services</h4>
-        <a href="#services">Residential Interiors</a>
-        <a href="#services">Modular Kitchens</a>
-        <a href="#services">Office Interiors</a>
-        <a href="#services">Boutique Design</a>
-        <a href="#services">Clinic Interiors</a>
-        <a href="#services">Turnkey Contracting</a>
-      </div>
-      <div class="foot-col">
-        <h4>Company</h4>
-        <a href="#about">About Us</a>
-        <a href="#projects">Our Projects</a>
-        <a href="#process">Our Process</a>
-        <a href="#contact">Contact Us</a>
-        <a href="https://revivalartsinteriordesigners.com" target="_blank">Official Website</a>
-      </div>
-      <div class="foot-col">
-        <h4>Contact</h4>
-        <p style="color:rgba(255,255,255,0.4);font-size:0.82rem;line-height:1.8">B1602, Yashaskaram CHS<br>Sector 27, Plot 39, Kharghar<br>Navi Mumbai 410210</p>
-        <a href="tel:+919322846602">+91 93228 46602</a>
-        <a href="tel:+919820839238">+91 98208 39238</a>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <p>© 2026 Revival Arts Interior Designers. All rights reserved.</p>
-      <p class="foot-quote">"Simplicity is the ultimate form of sophistication" — Leonardo da Vinci</p>
-    </div>
-  </div>
-</footer>
+<footer id="footer"></footer>
+<div class="wa-fab-wrap"><a href="https://wa.me/919322846602?text=Hi,%20I'd%20like%20a%20free%20consultation" class="wa-fab" target="_blank"><svg viewBox="0 0 32 32" width="26" height="26"><path fill="#fff" d="M16 2C8.28 2 2 8.28 2 16c0 2.46.67 4.76 1.83 6.74L2 30l7.5-1.79A13.93 13.93 0 0016 30c7.72 0 14-6.28 14-14S23.72 2 16 2zm7.1 19.46c-.3.84-1.75 1.6-2.4 1.68-.62.07-1.4.1-2.26-.14a20.66 20.66 0 01-2.04-.75C13.1 21 10.9 18.4 10.72 18.18c-.18-.22-1.46-1.94-1.46-3.7 0-1.77.93-2.64 1.26-3s.72-.44 1.04-.44c.26 0 .44 0 .64.01.2.01.47-.08.74.56.3.68 1.02 2.44 1.1 2.62.1.18.16.4.03.64-.12.24-.18.4-.36.6-.18.22-.38.49-.54.66-.18.19-.37.4-.16.77.21.37.95 1.57 2.05 2.54 1.41 1.26 2.6 1.65 2.97 1.84.37.19.59.16.8-.1.22-.26.93-1.08 1.18-1.45.25-.37.5-.31.84-.19.34.12 2.16 1.02 2.53 1.2.37.19.62.28.71.44.1.15.1.88-.2 1.73z"/></svg></a></div>
 
-<!-- WhatsApp Float -->
-<a href="https://wa.me/919322846602?text=Hi,%20I'd%20like%20a%20free%20interior%20design%20consultation" class="wa-fab" target="_blank">
-  <svg viewBox="0 0 32 32" width="26" height="26"><path fill="#fff" d="M16 2C8.28 2 2 8.28 2 16c0 2.46.67 4.76 1.83 6.74L2 30l7.5-1.79A13.93 13.93 0 0016 30c7.72 0 14-6.28 14-14S23.72 2 16 2zm7.1 19.46c-.3.84-1.75 1.6-2.4 1.68-.62.07-1.4.1-2.26-.14a20.66 20.66 0 01-2.04-.75C13.1 21 10.9 18.4 10.72 18.18c-.18-.22-1.46-1.94-1.46-3.7 0-1.77.93-2.64 1.26-3s.72-.44 1.04-.44c.26 0 .44 0 .64.01.2.01.47-.08.74.56.3.68 1.02 2.44 1.1 2.62.1.18.16.4.03.64-.12.24-.18.4-.36.6-.18.22-.38.49-.54.66-.18.19-.37.4-.16.77.21.37.95 1.57 2.05 2.54 1.41 1.26 2.6 1.65 2.97 1.84.37.19.59.16.8-.1.22-.26.93-1.08 1.18-1.45.25-.37.5-.31.84-.19.34.12 2.16 1.02 2.53 1.2.37.19.62.28.71.44.1.15.1.88-.2 1.73z"/></svg>
-</a>
-
-<script src="script.js"></script>
+<script src="shared.js"></script>
+<script src="home.js"></script>
 </body>
 </html>
