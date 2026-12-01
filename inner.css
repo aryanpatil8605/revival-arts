@@ -42,6 +42,9 @@ blockquote cite{display:block;font-size:.75rem;color:var(--muted);margin-top:6px
 .team-info span{display:block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
 .team-info p{font-size:.85rem;line-height:1.8;color:#666;margin-bottom:16px}
 .team-phone{font-size:.82rem;color:var(--gold);font-weight:500}
+.team-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.team-li{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(201,168,76,.7);border-bottom:1px solid rgba(201,168,76,.3);transition:color .3s}
+.team-li:hover{color:var(--gold)}
 /* STATS BANNER */
 .stats-banner{background:var(--gold);padding:60px 0}
 .sb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center}
