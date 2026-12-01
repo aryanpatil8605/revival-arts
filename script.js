@@ -1,276 +1,271 @@
 /* =============================================
-   REVIVAL ARTS — Premium Interior Design JS
+   REVIVAL ARTS v2 — JavaScript
    ============================================= */
 
-// ── LOADER ──
+// ── PRELOADER ──
 window.addEventListener('load', () => {
   setTimeout(() => {
-    document.getElementById('loader').classList.add('hidden');
-    document.body.style.overflow = 'visible';
-  }, 2400);
+    document.getElementById('preloader').classList.add('gone');
+    document.body.style.overflow = '';
+    initGSAP();
+  }, 2600);
 });
 document.body.style.overflow = 'hidden';
 
-// ── CUSTOM CURSOR ──
-const cursor = document.getElementById('cursor');
-const follower = document.getElementById('cursor-follower');
-let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+// ── CURSOR ──
+const cur = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+const curTxt = document.getElementById('cursorText');
+let mx = 0, my = 0, tx = 0, ty = 0;
 
 document.addEventListener('mousemove', e => {
-  mouseX = e.clientX; mouseY = e.clientY;
-  cursor.style.left = mouseX + 'px';
-  cursor.style.top = mouseY + 'px';
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+  if (curTxt) { curTxt.style.left = mx + 'px'; curTxt.style.top = (my - 24) + 'px'; }
 });
 
-function animateFollower() {
-  followerX += (mouseX - followerX) * 0.1;
-  followerY += (mouseY - followerY) * 0.1;
-  follower.style.left = followerX + 'px';
-  follower.style.top = followerY + 'px';
-  requestAnimationFrame(animateFollower);
-}
-animateFollower();
+(function loop() {
+  tx += (mx - tx) * .12; ty += (my - ty) * .12;
+  trail.style.left = tx + 'px'; trail.style.top = ty + 'px';
+  requestAnimationFrame(loop);
+})();
 
-document.querySelectorAll('a, button, .service-card, .project-card, .room-tab').forEach(el => {
+document.querySelectorAll('a,button,.srv-card,.proj-item,.price-card').forEach(el => {
   el.addEventListener('mouseenter', () => {
-    cursor.style.transform = 'translate(-50%,-50%) scale(2)';
-    follower.style.transform = 'translate(-50%,-50%) scale(1.5)';
-    follower.style.borderColor = 'rgba(201,168,76,0.3)';
+    cur.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    cur.style.background = 'transparent';
+    cur.style.border = '1px solid var(--gold)';
+    trail.style.transform = 'translate(-50%,-50%) scale(.5)';
   });
   el.addEventListener('mouseleave', () => {
-    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
-    follower.style.transform = 'translate(-50%,-50%) scale(1)';
-    follower.style.borderColor = 'rgba(201,168,76,0.6)';
+    cur.style.transform = 'translate(-50%,-50%) scale(1)';
+    cur.style.background = 'var(--gold)';
+    cur.style.border = 'none';
+    trail.style.transform = 'translate(-50%,-50%) scale(1)';
   });
 });
 
-// ── NAVBAR SCROLL ──
-const navbar = document.getElementById('navbar');
+// ── NAVBAR ──
+const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  nav.classList.toggle('solid', window.scrollY > 60);
 });
 
-// ── HAMBURGER MENU ──
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobileMenu');
-hamburger.addEventListener('click', () => {
-  mobileMenu.classList.toggle('open');
-  const spans = hamburger.querySelectorAll('span');
-  if (mobileMenu.classList.contains('open')) {
-    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-    spans[1].style.opacity = '0';
-    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
-  } else {
-    spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
-  }
-});
-function closeMobile() {
-  mobileMenu.classList.remove('open');
-  hamburger.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+// ── MOBILE MENU ──
+const toggle = document.getElementById('navToggle');
+const mob = document.getElementById('mobNav');
+const mobClose = document.getElementById('mobClose');
+toggle.addEventListener('click', () => mob.classList.add('open'));
+mobClose.addEventListener('click', () => mob.classList.remove('open'));
+document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => mob.classList.remove('open')));
+
+// ── HERO SLIDESHOW ──
+const slides = document.querySelectorAll('.hslide');
+const slideNames = document.querySelectorAll('.sn');
+const slideNum = document.getElementById('slideNum');
+const scFill = document.getElementById('scFill');
+let si = 0;
+
+function goSlide(n) {
+  slides[si].classList.remove('active');
+  slideNames[si].classList.remove('active');
+  si = n;
+  slides[si].classList.add('active');
+  slideNames[si].classList.add('active');
+  if (slideNum) slideNum.textContent = String(si + 1).padStart(2, '0');
+  if (scFill) { scFill.style.width = '0'; setTimeout(() => scFill.style.width = '100%', 50); }
 }
 
-// ── HERO ROOM SLIDESHOW ──
-const rooms = document.querySelectorAll('.hero-room');
-const roomNames = ['Living Room', 'Office Space', 'Residential Design'];
-const roomLabel = document.getElementById('roomLabel');
-let currentRoom = 0;
+slides[0].classList.add('active');
+if (scFill) scFill.style.width = '100%';
+setInterval(() => goSlide((si + 1) % slides.length), 5000);
 
-function nextRoom() {
-  rooms[currentRoom].classList.remove('active');
-  currentRoom = (currentRoom + 1) % rooms.length;
-  rooms[currentRoom].classList.add('active');
-  if (roomLabel) roomLabel.textContent = roomNames[currentRoom];
-}
-rooms[0].classList.add('active');
-setInterval(nextRoom, 5000);
+// ── GSAP SCROLL ANIMATIONS ──
+function initGSAP() {
+  if (typeof gsap === 'undefined') return;
+  gsap.registerPlugin(ScrollTrigger);
 
-// ── PARTICLES ──
-function createParticles() {
-  const container = document.getElementById('particles');
-  if (!container) return;
-  for (let i = 0; i < 30; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    p.style.left = Math.random() * 100 + '%';
-    p.style.bottom = '-10px';
-    p.style.setProperty('--dur', (6 + Math.random() * 8) + 's');
-    p.style.setProperty('--delay', (Math.random() * 8) + 's');
-    p.style.setProperty('--drift', ((Math.random() - 0.5) * 100) + 'px');
-    container.appendChild(p);
-  }
-}
-createParticles();
-
-// ── ROOM TABS ──
-const tabs = document.querySelectorAll('.room-tab');
-const panels = document.querySelectorAll('.room-panel');
-tabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    tabs.forEach(t => t.classList.remove('active'));
-    panels.forEach(p => p.classList.remove('active'));
-    tab.classList.add('active');
-    const target = document.getElementById('room-' + tab.dataset.room);
-    if (target) target.classList.add('active');
+  // Reveal text sections
+  document.querySelectorAll('.reveal-text').forEach(el => {
+    gsap.fromTo(el,
+      { opacity: 0, y: 40 },
+      { opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', toggleClass: 'in' }
+      }
+    );
   });
-});
 
-// ── TESTIMONIALS SLIDER ──
-let testiIndex = 0;
-const testiCards = document.querySelectorAll('.testi-card');
-const testiTrack = document.getElementById('testiTrack');
-const totalTesti = testiCards.length;
-let cardsPerView = 3;
+  // Reveal images in collage
+  document.querySelectorAll('.reveal-img').forEach((el, i) => {
+    gsap.fromTo(el,
+      { opacity: 0, scale: .92 },
+      { opacity: 1, scale: 1, duration: 1.1, delay: i * 0.15, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleClass: 'in' }
+      }
+    );
+  });
 
-function getCardsPerView() {
-  if (window.innerWidth < 768) return 1;
-  if (window.innerWidth < 1024) return 2;
-  return 3;
+  // Service cards stagger
+  gsap.fromTo('.srv-card',
+    { opacity: 0, y: 50 },
+    { opacity: 1, y: 0, duration: .8, stagger: .1, ease: 'power3.out',
+      scrollTrigger: { trigger: '.srv-grid', start: 'top 80%' }
+    }
+  );
+
+  // Process steps
+  gsap.fromTo('.proc-step',
+    { opacity: 0, y: 40 },
+    { opacity: 1, y: 0, duration: .7, stagger: .15, ease: 'power3.out',
+      scrollTrigger: { trigger: '.proc-steps', start: 'top 80%' }
+    }
+  );
+
+  // Pricing cards
+  gsap.fromTo('.price-card',
+    { opacity: 0, y: 50 },
+    { opacity: 1, y: 0, duration: .8, stagger: .12, ease: 'power3.out',
+      scrollTrigger: { trigger: '.price-grid', start: 'top 80%' }
+    }
+  );
+
+  // Stats counter
+  ScrollTrigger.create({
+    trigger: '.stats-row',
+    start: 'top 80%',
+    once: true,
+    onEnter: () => {
+      document.querySelectorAll('.sn-num').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        const dec = el.nextElementSibling?.classList.contains('sn-dec');
+        let start = 0;
+        const duration = 1600;
+        const step = target / (duration / 16);
+        const timer = setInterval(() => {
+          start = Math.min(start + step, target);
+          el.textContent = Math.floor(start);
+          if (start >= target) clearInterval(timer);
+        }, 16);
+      });
+    }
+  });
+
+  // Parallax quote bg
+  gsap.to('.pq-bg', {
+    yPercent: 25,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '.parallax-quote',
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: true
+    }
+  });
+
+  // Contact section
+  gsap.fromTo('.cl-item',
+    { opacity: 0, x: -30 },
+    { opacity: 1, x: 0, duration: .7, stagger: .1, ease: 'power3.out',
+      scrollTrigger: { trigger: '.cl-details', start: 'top 85%' }
+    }
+  );
 }
 
-function buildDots() {
-  cardsPerView = getCardsPerView();
-  const dotsContainer = document.getElementById('testiDots');
-  if (!dotsContainer) return;
-  const totalSlides = Math.ceil(totalTesti / cardsPerView);
-  dotsContainer.innerHTML = '';
-  for (let i = 0; i < totalSlides; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'testi-dot' + (i === 0 ? ' active' : '');
-    dot.onclick = () => goToSlide(i);
-    dotsContainer.appendChild(dot);
-  }
+// Fallback reveal for browsers without GSAP loaded
+const ioObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => {
+        e.target.classList.add('in');
+        if (e.target.classList.contains('reveal-text') || e.target.classList.contains('reveal-img')) {
+          e.target.classList.add('in');
+        }
+      }, i * 60);
+      ioObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.sr, .reveal-text, .reveal-img').forEach(el => ioObserver.observe(el));
+
+// ── DRAG SCROLL PROJECTS ──
+const ps = document.getElementById('projScroll');
+if (ps) {
+  let isDown = false, startX, scrollLeft;
+  ps.addEventListener('mousedown', e => { isDown = true; ps.style.cursor = 'grabbing'; startX = e.pageX - ps.offsetLeft; scrollLeft = ps.scrollLeft; });
+  ps.addEventListener('mouseleave', () => { isDown = false; ps.style.cursor = 'grab'; });
+  ps.addEventListener('mouseup', () => { isDown = false; ps.style.cursor = 'grab'; });
+  ps.addEventListener('mousemove', e => { if (!isDown) return; e.preventDefault(); const x = e.pageX - ps.offsetLeft; ps.scrollLeft = scrollLeft - (x - startX) * 1.5; });
 }
 
-function goToSlide(index) {
-  cardsPerView = getCardsPerView();
-  const totalSlides = Math.ceil(totalTesti / cardsPerView);
-  testiIndex = Math.max(0, Math.min(index, totalSlides - 1));
-  const cardWidth = testiCards[0] ? testiCards[0].offsetWidth + 20 : 0;
-  testiTrack.style.transform = `translateX(-${testiIndex * cardsPerView * cardWidth}px)`;
-  document.querySelectorAll('.testi-dot').forEach((d, i) => d.classList.toggle('active', i === testiIndex));
+// ── TESTIMONIALS ──
+const tsCards = document.querySelectorAll('.testi-card');
+const tsSlider = document.getElementById('testiSlider');
+const tsDots = document.getElementById('testiDots');
+let tsIdx = 0;
+
+function buildTsDots() {
+  if (!tsDots) return;
+  tsDots.innerHTML = '';
+  tsCards.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'td' + (i === 0 ? ' on' : '');
+    d.onclick = () => goTs(i);
+    tsDots.appendChild(d);
+  });
 }
 
-function testiNext() {
-  cardsPerView = getCardsPerView();
-  const totalSlides = Math.ceil(totalTesti / cardsPerView);
-  goToSlide((testiIndex + 1) % totalSlides);
-}
-function testiPrev() {
-  cardsPerView = getCardsPerView();
-  const totalSlides = Math.ceil(totalTesti / cardsPerView);
-  goToSlide((testiIndex - 1 + totalSlides) % totalSlides);
+function goTs(n) {
+  tsCards[tsIdx]?.classList.remove('active');
+  document.querySelectorAll('.td')[tsIdx]?.classList.remove('on');
+  tsIdx = (n + tsCards.length) % tsCards.length;
+  tsCards[tsIdx]?.classList.add('active');
+  document.querySelectorAll('.td')[tsIdx]?.classList.add('on');
+  const perView = window.innerWidth < 768 ? 1 : window.innerWidth < 1100 ? 2 : 3;
+  const cardW = tsCards[0] ? tsCards[0].offsetWidth + 20 : 0;
+  if (tsSlider) tsSlider.style.transform = `translateX(-${Math.floor(tsIdx / perView) * perView * cardW}px)`;
 }
 
-buildDots();
-window.addEventListener('resize', () => { buildDots(); goToSlide(0); });
-setInterval(testiNext, 5000);
+function nextTesti() { goTs(tsIdx + 1); }
+function prevTesti() { goTs(tsIdx - 1); }
+window.nextTesti = nextTesti;
+window.prevTesti = prevTesti;
+
+buildTsDots();
+setInterval(() => goTs(tsIdx + 1), 5500);
 
 // ── FAQ ──
 document.querySelectorAll('.faq-q').forEach(btn => {
   btn.addEventListener('click', () => {
     const item = btn.parentElement;
-    const answer = item.querySelector('.faq-a');
+    const ans = item.querySelector('.faq-ans');
     const isOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i => {
-      i.classList.remove('open');
-      i.querySelector('.faq-a').style.maxHeight = '0';
+    document.querySelectorAll('.faq-item').forEach(fi => {
+      fi.classList.remove('open');
+      fi.querySelector('.faq-ans').style.maxHeight = '0';
     });
     if (!isOpen) {
       item.classList.add('open');
-      answer.style.maxHeight = answer.scrollHeight + 'px';
+      ans.style.maxHeight = ans.scrollHeight + 'px';
     }
   });
 });
 
 // ── CONTACT FORM ──
-function submitForm(e) {
+function handleSubmit(e) {
   e.preventDefault();
-  const form = document.getElementById('contactForm');
-  const success = document.getElementById('formSuccess');
-  const name = document.getElementById('fname').value;
-  const phone = document.getElementById('fphone').value;
-  if (!name || !phone) { alert('Please fill in your name and phone number.'); return; }
-  form.style.display = 'none';
-  success.classList.add('show');
+  const name = document.getElementById('cName')?.value;
+  const phone = document.getElementById('cPhone')?.value;
+  if (!name || !phone) { alert('Please fill your name and phone number.'); return; }
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formOk').classList.add('show');
 }
+window.handleSubmit = handleSubmit;
 
-// ── SCROLL REVEAL ──
-function addRevealClasses() {
-  const targets = document.querySelectorAll(
-    '.about-grid, .service-card, .project-card, .process-step, .price-card, .faq-item, .contact-item, .why-point, .about-stats .stat'
-  );
-  targets.forEach(el => el.classList.add('reveal'));
-}
-
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => entry.target.classList.add('visible'), i * 80);
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
-
-function setupReveal() {
-  addRevealClasses();
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-}
-
-// ── PARALLAX HERO ──
-window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY;
-  const heroBg = document.querySelector('.hero-bg');
-  if (heroBg) heroBg.style.transform = `translateY(${scrollY * 0.4}px)`;
-});
-
-// ── NUMBER COUNTER ANIMATION ──
-function animateCounters() {
-  document.querySelectorAll('.stat-num').forEach(el => {
-    const target = parseInt(el.textContent);
-    if (isNaN(target)) return;
-    const sup = el.querySelector('sup');
-    let start = 0;
-    const duration = 1500;
-    const step = target / (duration / 16);
-    const counter = setInterval(() => {
-      start = Math.min(start + step, target);
-      el.textContent = Math.floor(start);
-      if (sup) el.appendChild(sup);
-      if (start >= target) clearInterval(counter);
-    }, 16);
-  });
-}
-
-const statsObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      animateCounters();
-      statsObserver.disconnect();
-    }
-  });
-}, { threshold: 0.5 });
-
-const statsSection = document.querySelector('.about-stats');
-if (statsSection) statsObserver.observe(statsSection);
-
-// ── SMOOTH NAV LINKS ──
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
   });
 });
-
-// ── INIT ──
-document.addEventListener('DOMContentLoaded', () => {
-  setupReveal();
-});
-
-// Make closeMobile and form functions globally accessible
-window.closeMobile = closeMobile;
-window.submitForm = submitForm;
-window.testiNext = testiNext;
-window.testiPrev = testiPrev;
